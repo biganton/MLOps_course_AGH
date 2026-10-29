@@ -2,3 +2,11 @@
 .env
 **/.env
 **/*solution.ipynb
+/.idea
+
+# lab02 homework data
+lab02/homework/data/
+
+# lab02 data
+lab02/data/*
+!lab02/data/services_table.sql
