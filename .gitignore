@@ -10,3 +10,16 @@ lab02/homework/data/
 # lab02 data
 lab02/data/*
 !lab02/data/services_table.sql
+
+# lab03 data
+lab03/data/
+
+# lab04 data
+lab04/data/
+lab04/milvus_db/volumes/
+
+# lab04 homework data
+lab04/homework/data/
+
+# macOS
+.DS_Store
