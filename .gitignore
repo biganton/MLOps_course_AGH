@@ -23,3 +23,6 @@ lab04/homework/data/
 
 # macOS
 .DS_Store
+
+# lab09 data
+lab09/app/data/
