@@ -1,0 +1,22 @@
+$ aws ecr create-repository --repository-name sentiment-app-onnx --region us-east-1
+344758105626.dkr.ecr.us-east-1.amazonaws.com/sentiment-app-onnx
+
+$ aws ecr describe-repositories --repository-names sentiment-app-onnx --region us-east-1
+{
+    "repositories": [
+        {
+            "repositoryArn": "arn:aws:ecr:us-east-1:344758105626:repository/sentiment-app-onnx",
+            "registryId": "344758105626",
+            "repositoryName": "sentiment-app-onnx",
+            "repositoryUri": "344758105626.dkr.ecr.us-east-1.amazonaws.com/sentiment-app-onnx",
+            "createdAt": "2027-01-02T00:16:40.284000+01:00",
+            "imageTagMutability": "MUTABLE",
+            "imageScanningConfiguration": {
+                "scanOnPush": false
+            },
+            "encryptionConfiguration": {
+                "encryptionType": "AES256"
+            }
+        }
+    ]
+}

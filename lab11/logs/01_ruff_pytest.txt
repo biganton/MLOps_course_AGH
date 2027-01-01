@@ -1,0 +1,113 @@
+$ git stash; uv run ruff check .  (original code)
+I001 [*] Import block is un-sorted or un-formatted
+  --> sentiment_app/app.py:1:1
+   |
+ 1 | / import os
+ 2 | | import json
+ 3 | | import numpy as np
+ 4 | | from contextlib import asynccontextmanager
+ 5 | | from pathlib import Path
+ 6 | | import onnxruntime as ort
+ 7 | | from fastapi import FastAPI, Request
+ 8 | | from mangum import Mangum
+ 9 | | from tokenizers import Tokenizer
+10 | |
+11 | | from sentiment_app.models import SentimentRequest, SentimentResponse
+   | |____________________________________________________________________^
+help: Organize imports
+   |
+1  + import json
+2  | import os
+   - import json
+   - import numpy as np
+3  | from contextlib import asynccontextmanager
+4  | from pathlib import Path
+5  +
+6  + import numpy as np
+7  | import onnxruntime as ort
+--------------------------------------------------------------------------------
+12 | from sentiment_app.models import SentimentRequest, SentimentResponse
+   -
+   -
+13 |
+   |
+
+F401 [*] `json` imported but unused
+ --> sentiment_app/app.py:2:8
+  |
+1 | import os
+2 | import json
+  |        ^^^^
+3 | import numpy as np
+4 | from contextlib import asynccontextmanager
+  |
+help: Remove unused import: `json`
+  |
+1 | import os
+  - import json
+2 | import numpy as np
+  |
+
+W291 [*] Trailing whitespace
+  --> sentiment_app/app.py:35:84
+   |
+33 |             input_ids = np.array([encoded.ids], dtype=np.int64)
+34 |             attention_mask = np.array([encoded.attention_mask], dtype=np.int64)
+35 |             ort_inputs = {"input_ids": input_ids, "attention_mask": attention_mask}   
+   |                                                                                    ^^^
+36 |             logits = self.session.run(None, ort_inputs)[0]
+37 |             scores.append(float(logits[0, ENTAILMENT_IDX]))
+   |
+help: Remove trailing whitespace
+   |
+34 |             attention_mask = np.array([encoded.attention_mask], dtype=np.int64)
+   -             ort_inputs = {"input_ids": input_ids, "attention_mask": attention_mask}   
+35 +             ort_inputs = {"input_ids": input_ids, "attention_mask": attention_mask}
+36 |             logits = self.session.run(None, ort_inputs)[0]
+   |
+
+E501 Line too long (106 > 100)
+  --> sentiment_app/app.py:45:101
+   |
+43 |     onnx_path = os.environ.get("ONNX_PATH", str(DEFAULT_ONNX_PATH))
+44 |     tokenizer_path = os.environ.get("TOKENIZER_PATH", str(DEFAULT_TOKENIZER_PATH))
+45 |     app.state.classifier = ZeroShotSentimentClassifier(onnx_path=onnx_path, tokenizer_path=tokenizer_path)
+   |                                                                                                     ^^^^^^
+46 |     yield
+47 |     app.state.classifier = None
+   |
+
+F401 [*] `pytest` imported but unused
+ --> tests/test_app.py:4:8
+  |
+3 | import numpy as np
+4 | import pytest
+  |        ^^^^^^
+help: Remove unused import: `pytest`
+  |
+3 | import numpy as np
+  - import pytest
+4 |
+  |
+
+Found 5 errors.
+[*] 4 fixable with `--fix`.
+
+$ uv run ruff check .  (after ruff format + ruff check --fix)
+All checks passed!
+
+$ uv run pytest tests/ -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- /Users/antek/Desktop/Studia/MAGISTERKA/2_SEM/MLOps_course_AGH/lab11/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/antek/Desktop/Studia/MAGISTERKA/2_SEM/MLOps_course_AGH/lab11
+configfile: pyproject.toml
+plugins: anyio-4.16.0, huggingface_hub-2.8.0
+collecting ... collected 4 items
+
+tests/test_app.py::test_sentiment_request_default_labels PASSED          [ 25%]
+tests/test_app.py::test_sentiment_request_custom_labels PASSED           [ 50%]
+tests/test_app.py::test_sentiment_response_shape PASSED                  [ 75%]
+tests/test_app.py::test_classifier_label_pick_logic PASSED               [100%]
+
+============================== 4 passed in 0.32s ===============================
