@@ -15,12 +15,15 @@ jobs:
     name: checks_and_tests
     runs-on: ubuntu-latest
     steps:
+      # lab11/ doesn't exist before checkout, so these two steps run in the workspace root
       - name: Show run info
+        working-directory: ${{ github.workspace }}
         run: |
           echo "SHA: ${{ github.sha }}"
           echo "Run ID: ${{ github.run_id }}"
 
       - name: Show region
+        working-directory: ${{ github.workspace }}
         run: echo "Deploying to ${{ env.AWS_REGION }}"
 
       - name: Checkout code repo
