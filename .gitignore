@@ -36,3 +36,8 @@ lab07/trace.json
 lab07/onnx_export_*.md
 lab06.zip
 lab07.zip
+lab08/monitoring_workspace/
+lab08.zip
+
+__pycache__/
+lab11/model/
