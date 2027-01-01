@@ -1,0 +1,9 @@
+[2026-12-28 01:36:18,417] Mac-030842/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-28 01:36:18,431] Mac-030842/INFO/locust.runners: Shape test starting.
+[2026-12-28 01:36:18,431] Mac-030842/INFO/locust.runners: Shape worker starting
+[2026-12-28 01:36:18,431] Mac-030842/INFO/locust.runners: Shape test updating to 3 users at 3.00 spawn rate
+[2026-12-28 01:36:18,431] Mac-030842/INFO/locust.runners: Ramping to 3 users at a rate of 3.00 per second
+[2026-12-28 01:36:18,432] Mac-030842/INFO/locust.runners: All users spawned: {"SearchUser": 3} (3 total users)
+[2026-12-28 01:41:18,990] Mac-030842/INFO/locust.runners: Shape test updating to 20 users at 1.00 spawn rate
+[2026-12-28 01:41:18,991] Mac-030842/INFO/locust.runners: Ramping to 20 users at a rate of 1.00 per second
+[2026-12-28 01:41:35,074] Mac-030842/INFO/locust.runners: All users spawned: {"SearchUser": 20} (20 total users)

@@ -1,0 +1,14 @@
+$ aws ecs list-clusters --query "clusterArns"
+[]
+$ aws elbv2 describe-load-balancers --query "LoadBalancers[].LoadBalancerName"
+[]
+$ aws ec2 describe-nat-gateways --filter Name=state,Values=pending,available --query "NatGateways[].NatGatewayId"
+[]
+$ aws ec2 describe-addresses --query "Addresses[].PublicIp"
+[]
+$ aws ecr describe-repositories --query "repositories[].repositoryName"
+[]
+$ aws s3api list-buckets --query "Buckets[?starts_with(Name, 'arxiv-search')].Name"
+[]
+$ aws logs describe-log-groups --log-group-name-prefix /ecs/arxiv-search --query "logGroups[].logGroupName"
+[]
