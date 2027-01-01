@@ -1,0 +1,318 @@
+random_id.bucket_suffix[1]: Refreshing state... [id=v2rsIA]
+random_id.bucket_suffix[0]: Refreshing state... [id=EurOBg]
+data.aws_iam_role.replication: Reading...
+awscc_s3_bucket.s3_us_east_1: Refreshing state... [id=asmolka-lab10-us-east-1-12eace06]
+awscc_s3_bucket.s3_us_west_2: Refreshing state... [id=asmolka-lab10-us-west-2-bf6aec20]
+data.aws_iam_role.replication: Read complete after 1s [id=LabRole]
+aws_s3_bucket_versioning.s3_us_east_1: Refreshing state... [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Refreshing state... [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_versioning.s3_us_west_2: Refreshing state... [id=asmolka-lab10-us-west-2-bf6aec20]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Refreshing state... [id=asmolka-lab10-us-west-2-bf6aec20]
+aws_s3_bucket_replication_configuration.east_to_west[0]: Refreshing state... [id=asmolka-lab10-us-east-1-12eace06]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_s3_bucket_lifecycle_configuration.s3_us_east_1 will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "s3_us_east_1" {
+      - bucket                                 = "asmolka-lab10-us-east-1-12eace06" -> null
+      - id                                     = "asmolka-lab10-us-east-1-12eace06" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "transition-to-glacier" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          - transition {
+              - days          = 90 -> null
+              - storage_class = "GLACIER_IR" -> null
+            }
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.s3_us_west_2 will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "s3_us_west_2" {
+      - bucket                                 = "asmolka-lab10-us-west-2-bf6aec20" -> null
+      - id                                     = "asmolka-lab10-us-west-2-bf6aec20" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "transition-to-glacier" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          - transition {
+              - days          = 90 -> null
+              - storage_class = "GLACIER_IR" -> null
+            }
+        }
+    }
+
+  # aws_s3_bucket_replication_configuration.east_to_west[0] will be destroyed
+  - resource "aws_s3_bucket_replication_configuration" "east_to_west" {
+      - bucket = "asmolka-lab10-us-east-1-12eace06" -> null
+      - id     = "asmolka-lab10-us-east-1-12eace06" -> null
+      - role   = "arn:aws:iam::344758105626:role/LabRole" -> null
+
+      - rule {
+          - id       = "replicate-all" -> null
+          - priority = 0 -> null
+          - status   = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - delete_marker_replication {
+              - status = "Enabled" -> null
+            }
+
+          - destination {
+              - bucket        = "arn:aws:s3:::asmolka-lab10-us-west-2-bf6aec20" -> null
+              - storage_class = "STANDARD" -> null
+                # (1 unchanged attribute hidden)
+            }
+
+          - filter {
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.s3_us_east_1 will be destroyed
+  - resource "aws_s3_bucket_versioning" "s3_us_east_1" {
+      - bucket                = "asmolka-lab10-us-east-1-12eace06" -> null
+      - id                    = "asmolka-lab10-us-east-1-12eace06" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - status     = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_s3_bucket_versioning.s3_us_west_2 will be destroyed
+  - resource "aws_s3_bucket_versioning" "s3_us_west_2" {
+      - bucket                = "asmolka-lab10-us-west-2-bf6aec20" -> null
+      - id                    = "asmolka-lab10-us-west-2-bf6aec20" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - status     = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # awscc_s3_bucket.s3_us_east_1 will be destroyed
+  - resource "awscc_s3_bucket" "s3_us_east_1" {
+      - abac_status                       = "Disabled" -> null
+      - arn                               = "arn:aws:s3:::asmolka-lab10-us-east-1-12eace06" -> null
+      - bucket_encryption                 = {
+          - server_side_encryption_configuration = [
+              - {
+                  - blocked_encryption_types          = {
+                      - encryption_type = [
+                          - "SSE-C",
+                        ] -> null
+                    } -> null
+                  - bucket_key_enabled                = false -> null
+                  - server_side_encryption_by_default = {
+                      - sse_algorithm = "AES256" -> null
+                    } -> null
+                },
+            ] -> null
+        } -> null
+      - bucket_name                       = "asmolka-lab10-us-east-1-12eace06" -> null
+      - default_storage_class             = "STANDARD" -> null
+      - domain_name                       = "asmolka-lab10-us-east-1-12eace06.s3.amazonaws.com" -> null
+      - dual_stack_domain_name            = "asmolka-lab10-us-east-1-12eace06.s3.dualstack.us-east-1.amazonaws.com" -> null
+      - id                                = "asmolka-lab10-us-east-1-12eace06" -> null
+      - lifecycle_configuration           = {
+          - rules                                  = [
+              - {
+                  - id          = "transition-to-glacier" -> null
+                  - status      = "Enabled" -> null
+                  - transitions = [
+                      - {
+                          - storage_class      = "GLACIER_IR" -> null
+                          - transition_in_days = 90 -> null
+                        },
+                    ] -> null
+                    # (1 unchanged attribute hidden)
+                },
+            ] -> null
+          - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        } -> null
+      - metadata_configuration            = {
+          - annotation_table_configuration = {} -> null
+          - inventory_table_configuration  = {} -> null
+          - journal_table_configuration    = {} -> null
+        } -> null
+      - ownership_controls                = {
+          - rules = [
+              - {
+                  - object_ownership = "BucketOwnerEnforced" -> null
+                },
+            ] -> null
+        } -> null
+      - public_access_block_configuration = {
+          - block_public_acls       = true -> null
+          - block_public_policy     = true -> null
+          - ignore_public_acls      = true -> null
+          - restrict_public_buckets = true -> null
+        } -> null
+      - regional_domain_name              = "asmolka-lab10-us-east-1-12eace06.s3.us-east-1.amazonaws.com" -> null
+      - replication_configuration         = {
+          - role  = "arn:aws:iam::344758105626:role/LabRole" -> null
+          - rules = [
+              - {
+                  - delete_marker_replication = {
+                      - status = "Enabled" -> null
+                    } -> null
+                  - destination               = {
+                      - bucket        = "arn:aws:s3:::asmolka-lab10-us-west-2-bf6aec20" -> null
+                      - storage_class = "STANDARD" -> null
+                    } -> null
+                  - filter                    = {} -> null
+                  - id                        = "replicate-all" -> null
+                  - priority                  = 0 -> null
+                  - status                    = "Enabled" -> null
+                },
+            ] -> null
+        } -> null
+      - versioning_configuration          = {
+          - status = "Enabled" -> null
+        } -> null
+      - website_url                       = "http://asmolka-lab10-us-east-1-12eace06.s3-website-us-east-1.amazonaws.com" -> null
+    }
+
+  # awscc_s3_bucket.s3_us_west_2 will be destroyed
+  - resource "awscc_s3_bucket" "s3_us_west_2" {
+      - abac_status                       = "Disabled" -> null
+      - arn                               = "arn:aws:s3:::asmolka-lab10-us-west-2-bf6aec20" -> null
+      - bucket_encryption                 = {
+          - server_side_encryption_configuration = [
+              - {
+                  - blocked_encryption_types          = {
+                      - encryption_type = [
+                          - "SSE-C",
+                        ] -> null
+                    } -> null
+                  - bucket_key_enabled                = false -> null
+                  - server_side_encryption_by_default = {
+                      - sse_algorithm = "AES256" -> null
+                    } -> null
+                },
+            ] -> null
+        } -> null
+      - bucket_name                       = "asmolka-lab10-us-west-2-bf6aec20" -> null
+      - default_storage_class             = "STANDARD" -> null
+      - domain_name                       = "asmolka-lab10-us-west-2-bf6aec20.s3.amazonaws.com" -> null
+      - dual_stack_domain_name            = "asmolka-lab10-us-west-2-bf6aec20.s3.dualstack.us-west-2.amazonaws.com" -> null
+      - id                                = "asmolka-lab10-us-west-2-bf6aec20" -> null
+      - lifecycle_configuration           = {
+          - rules                                  = [
+              - {
+                  - id          = "transition-to-glacier" -> null
+                  - status      = "Enabled" -> null
+                  - transitions = [
+                      - {
+                          - storage_class      = "GLACIER_IR" -> null
+                          - transition_in_days = 90 -> null
+                        },
+                    ] -> null
+                    # (1 unchanged attribute hidden)
+                },
+            ] -> null
+          - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        } -> null
+      - metadata_configuration            = {
+          - annotation_table_configuration = {} -> null
+          - inventory_table_configuration  = {} -> null
+          - journal_table_configuration    = {} -> null
+        } -> null
+      - ownership_controls                = {
+          - rules = [
+              - {
+                  - object_ownership = "BucketOwnerEnforced" -> null
+                },
+            ] -> null
+        } -> null
+      - public_access_block_configuration = {
+          - block_public_acls       = true -> null
+          - block_public_policy     = true -> null
+          - ignore_public_acls      = true -> null
+          - restrict_public_buckets = true -> null
+        } -> null
+      - regional_domain_name              = "asmolka-lab10-us-west-2-bf6aec20.s3.us-west-2.amazonaws.com" -> null
+      - versioning_configuration          = {
+          - status = "Enabled" -> null
+        } -> null
+      - website_url                       = "http://asmolka-lab10-us-west-2-bf6aec20.s3-website-us-west-2.amazonaws.com" -> null
+    }
+
+  # random_id.bucket_suffix[0] will be destroyed
+  - resource "random_id" "bucket_suffix" {
+      - b64_std     = "EurOBg==" -> null
+      - b64_url     = "EurOBg" -> null
+      - byte_length = 4 -> null
+      - dec         = "317378054" -> null
+      - hex         = "12eace06" -> null
+      - id          = "EurOBg" -> null
+    }
+
+  # random_id.bucket_suffix[1] will be destroyed
+  - resource "random_id" "bucket_suffix" {
+      - b64_std     = "v2rsIA==" -> null
+      - b64_url     = "v2rsIA" -> null
+      - byte_length = 4 -> null
+      - dec         = "3211455520" -> null
+      - hex         = "bf6aec20" -> null
+      - id          = "v2rsIA" -> null
+    }
+
+Plan: 0 to add, 0 to change, 9 to destroy.
+
+Changes to Outputs:
+  - bucket_arns        = {
+      - us-east-1 = "arn:aws:s3:::asmolka-lab10-us-east-1-12eace06"
+      - us-west-2 = "arn:aws:s3:::asmolka-lab10-us-west-2-bf6aec20"
+    } -> null
+  - bucket_regions     = {
+      - asmolka-lab10-us-east-1-12eace06 = "us-east-1"
+      - asmolka-lab10-us-west-2-bf6aec20 = "us-west-2"
+    } -> null
+  - replication_status = {
+      - asmolka-lab10-us-east-1-12eace06 = "source, replicates to asmolka-lab10-us-west-2-bf6aec20"
+      - asmolka-lab10-us-west-2-bf6aec20 = "replica of asmolka-lab10-us-east-1-12eace06"
+    } -> null
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Destroying... [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_replication_configuration.east_to_west[0]: Destroying... [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Destroying... [id=asmolka-lab10-us-west-2-bf6aec20]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Destruction complete after 1s
+aws_s3_bucket_replication_configuration.east_to_west[0]: Destruction complete after 1s
+aws_s3_bucket_versioning.s3_us_west_2: Destroying... [id=asmolka-lab10-us-west-2-bf6aec20]
+aws_s3_bucket_versioning.s3_us_east_1: Destroying... [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_versioning.s3_us_east_1: Destruction complete after 0s
+awscc_s3_bucket.s3_us_east_1: Destroying... [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Destruction complete after 1s
+aws_s3_bucket_versioning.s3_us_west_2: Destruction complete after 0s
+awscc_s3_bucket.s3_us_west_2: Destroying... [id=asmolka-lab10-us-west-2-bf6aec20]
+awscc_s3_bucket.s3_us_east_1: Destruction complete after 6s
+awscc_s3_bucket.s3_us_west_2: Destruction complete after 6s
+random_id.bucket_suffix[0]: Destroying... [id=EurOBg]
+random_id.bucket_suffix[1]: Destroying... [id=v2rsIA]
+random_id.bucket_suffix[1]: Destruction complete after 0s
+random_id.bucket_suffix[0]: Destruction complete after 0s
+
+Destroy complete! Resources: 9 destroyed.

@@ -1,0 +1,253 @@
+data.aws_iam_role.replication: Reading...
+data.aws_iam_role.replication: Read complete after 1s [id=LabRole]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_s3_bucket_lifecycle_configuration.s3_us_east_1 will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "s3_us_east_1" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "transition-to-glacier"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + transition {
+              + days          = 90
+              + storage_class = "GLACIER_IR"
+            }
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.s3_us_west_2 will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "s3_us_west_2" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "transition-to-glacier"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + transition {
+              + days          = 90
+              + storage_class = "GLACIER_IR"
+            }
+        }
+    }
+
+  # aws_s3_bucket_replication_configuration.east_to_west[0] will be created
+  + resource "aws_s3_bucket_replication_configuration" "east_to_west" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + role   = "arn:aws:iam::344758105626:role/LabRole"
+
+      + rule {
+          + id     = "replicate-all"
+          + status = "Enabled"
+
+          + delete_marker_replication {
+              + status = "Enabled"
+            }
+
+          + destination {
+              + bucket        = (known after apply)
+              + storage_class = "STANDARD"
+            }
+
+          + filter {
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.s3_us_east_1 will be created
+  + resource "aws_s3_bucket_versioning" "s3_us_east_1" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # aws_s3_bucket_versioning.s3_us_west_2 will be created
+  + resource "aws_s3_bucket_versioning" "s3_us_west_2" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # awscc_s3_bucket.s3_us_east_1 will be created
+  + resource "awscc_s3_bucket" "s3_us_east_1" {
+      + abac_status                        = (known after apply)
+      + accelerate_configuration           = (known after apply)
+      + access_control                     = (known after apply)
+      + analytics_configurations           = (known after apply)
+      + arn                                = (known after apply)
+      + bucket_encryption                  = (known after apply)
+      + bucket_name                        = (known after apply)
+      + bucket_name_prefix                 = (known after apply)
+      + bucket_namespace                   = (known after apply)
+      + cors_configuration                 = (known after apply)
+      + default_storage_class              = (known after apply)
+      + domain_name                        = (known after apply)
+      + dual_stack_domain_name             = (known after apply)
+      + id                                 = (known after apply)
+      + intelligent_tiering_configurations = (known after apply)
+      + inventory_configurations           = (known after apply)
+      + lifecycle_configuration            = (known after apply)
+      + logging_configuration              = (known after apply)
+      + metadata_configuration             = (known after apply)
+      + metadata_table_configuration       = (known after apply)
+      + metrics_configurations             = (known after apply)
+      + notification_configuration         = (known after apply)
+      + object_lock_configuration          = (known after apply)
+      + object_lock_enabled                = (known after apply)
+      + ownership_controls                 = (known after apply)
+      + public_access_block_configuration  = (known after apply)
+      + regional_domain_name               = (known after apply)
+      + replication_configuration          = (known after apply)
+      + tags                               = (known after apply)
+      + versioning_configuration           = (known after apply)
+      + website_configuration              = (known after apply)
+      + website_url                        = (known after apply)
+    }
+
+  # awscc_s3_bucket.s3_us_west_2 will be created
+  + resource "awscc_s3_bucket" "s3_us_west_2" {
+      + abac_status                        = (known after apply)
+      + accelerate_configuration           = (known after apply)
+      + access_control                     = (known after apply)
+      + analytics_configurations           = (known after apply)
+      + arn                                = (known after apply)
+      + bucket_encryption                  = (known after apply)
+      + bucket_name                        = (known after apply)
+      + bucket_name_prefix                 = (known after apply)
+      + bucket_namespace                   = (known after apply)
+      + cors_configuration                 = (known after apply)
+      + default_storage_class              = (known after apply)
+      + domain_name                        = (known after apply)
+      + dual_stack_domain_name             = (known after apply)
+      + id                                 = (known after apply)
+      + intelligent_tiering_configurations = (known after apply)
+      + inventory_configurations           = (known after apply)
+      + lifecycle_configuration            = (known after apply)
+      + logging_configuration              = (known after apply)
+      + metadata_configuration             = (known after apply)
+      + metadata_table_configuration       = (known after apply)
+      + metrics_configurations             = (known after apply)
+      + notification_configuration         = (known after apply)
+      + object_lock_configuration          = (known after apply)
+      + object_lock_enabled                = (known after apply)
+      + ownership_controls                 = (known after apply)
+      + public_access_block_configuration  = (known after apply)
+      + regional_domain_name               = (known after apply)
+      + replication_configuration          = (known after apply)
+      + tags                               = (known after apply)
+      + versioning_configuration           = (known after apply)
+      + website_configuration              = (known after apply)
+      + website_url                        = (known after apply)
+    }
+
+  # random_id.bucket_suffix[0] will be created
+  + resource "random_id" "bucket_suffix" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 4
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+    }
+
+  # random_id.bucket_suffix[1] will be created
+  + resource "random_id" "bucket_suffix" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 4
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+    }
+
+Plan: 9 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + bucket_arns        = {
+      + us-east-1 = (known after apply)
+      + us-west-2 = (known after apply)
+    }
+  + bucket_regions     = (known after apply)
+  + replication_status = (known after apply)
+random_id.bucket_suffix[0]: Creating...
+random_id.bucket_suffix[1]: Creating...
+random_id.bucket_suffix[1]: Creation complete after 0s [id=v2rsIA]
+random_id.bucket_suffix[0]: Creation complete after 0s [id=EurOBg]
+awscc_s3_bucket.s3_us_east_1: Creating...
+awscc_s3_bucket.s3_us_west_2: Creating...
+awscc_s3_bucket.s3_us_east_1: Still creating... [10s elapsed]
+awscc_s3_bucket.s3_us_west_2: Still creating... [10s elapsed]
+awscc_s3_bucket.s3_us_east_1: Still creating... [20s elapsed]
+awscc_s3_bucket.s3_us_west_2: Still creating... [20s elapsed]
+awscc_s3_bucket.s3_us_east_1: Still creating... [30s elapsed]
+awscc_s3_bucket.s3_us_west_2: Still creating... [30s elapsed]
+awscc_s3_bucket.s3_us_west_2: Creation complete after 31s [id=asmolka-lab10-us-west-2-bf6aec20]
+aws_s3_bucket_versioning.s3_us_west_2: Creating...
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Creating...
+awscc_s3_bucket.s3_us_east_1: Creation complete after 31s [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_versioning.s3_us_east_1: Creating...
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Creating...
+aws_s3_bucket_versioning.s3_us_east_1: Creation complete after 3s [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_versioning.s3_us_west_2: Creation complete after 3s [id=asmolka-lab10-us-west-2-bf6aec20]
+aws_s3_bucket_replication_configuration.east_to_west[0]: Creating...
+aws_s3_bucket_replication_configuration.east_to_west[0]: Creation complete after 1s [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Still creating... [10s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Still creating... [10s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Still creating... [20s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Still creating... [20s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Still creating... [30s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Still creating... [30s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Still creating... [40s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Still creating... [40s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Still creating... [50s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Still creating... [50s elapsed]
+aws_s3_bucket_lifecycle_configuration.s3_us_east_1: Creation complete after 58s [id=asmolka-lab10-us-east-1-12eace06]
+aws_s3_bucket_lifecycle_configuration.s3_us_west_2: Creation complete after 59s [id=asmolka-lab10-us-west-2-bf6aec20]
+
+Apply complete! Resources: 9 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+bucket_arns = {
+  "us-east-1" = "arn:aws:s3:::asmolka-lab10-us-east-1-12eace06"
+  "us-west-2" = "arn:aws:s3:::asmolka-lab10-us-west-2-bf6aec20"
+}
+bucket_regions = {
+  "asmolka-lab10-us-east-1-12eace06" = "us-east-1"
+  "asmolka-lab10-us-west-2-bf6aec20" = "us-west-2"
+}
+replication_status = {
+  "asmolka-lab10-us-east-1-12eace06" = "source, replicates to asmolka-lab10-us-west-2-bf6aec20"
+  "asmolka-lab10-us-west-2-bf6aec20" = "replica of asmolka-lab10-us-east-1-12eace06"
+}

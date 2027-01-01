@@ -1,0 +1,5 @@
+$ aws s3 cp hello.txt s3://asmolka-lab10-us-east-1-12eace06/hello.txt
+$ aws s3api head-object --bucket asmolka-lab10-us-east-1-12eace06 --key hello.txt --query ReplicationStatus
+"COMPLETED"
+$ aws s3api head-object --bucket asmolka-lab10-us-west-2-bf6aec20 --key hello.txt --region us-west-2 --query ReplicationStatus
+"REPLICA"

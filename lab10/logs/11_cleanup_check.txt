@@ -1,0 +1,8 @@
+$ aws s3api list-buckets --query "Buckets[?starts_with(Name, 'asmolka')].Name"
+[]
+$ terraform -chdir=aliases state list
+$ terraform -chdir=s3_multiregion state list
+$ terraform -chdir=s3_modules state list
+$ terraform -chdir=github state list
+$ curl -s -o /dev/null -w "%{http_code}" https://github.com/biganton/terraform-managed-repo
+404

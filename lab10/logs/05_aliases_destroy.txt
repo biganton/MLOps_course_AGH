@@ -1,0 +1,98 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_s3_bucket.my_bucket will be destroyed
+  - resource "aws_s3_bucket" "my_bucket" {
+      - arn                 = "arn:aws:s3:::asmolka-lab10-aliases-us-east-1" -> null
+      - bucket              = "asmolka-lab10-aliases-us-east-1" -> null
+      - bucket_domain_name  = "asmolka-lab10-aliases-us-east-1.s3.amazonaws.com" -> null
+      - force_destroy       = false -> null
+      - id                  = "asmolka-lab10-aliases-us-east-1" -> null
+      - request_payer       = "BucketOwner" -> null
+      - tags                = {
+          - "Name" = "my-bucket"
+        } -> null
+      - tags_all            = {
+          - "Name" = "my-bucket"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "57859c58654e78b7983e676b6b628e6fdc84b5ccf5ea95ed60b8b895e620a861" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket.my_bucket_us_west_2 will be destroyed
+  - resource "aws_s3_bucket" "my_bucket_us_west_2" {
+      - arn                 = "arn:aws:s3:::asmolka-lab10-aliases-us-west-2" -> null
+      - bucket              = "asmolka-lab10-aliases-us-west-2" -> null
+      - bucket_domain_name  = "asmolka-lab10-aliases-us-west-2.s3.amazonaws.com" -> null
+      - force_destroy       = false -> null
+      - id                  = "asmolka-lab10-aliases-us-west-2" -> null
+      - request_payer       = "BucketOwner" -> null
+      - tags                = {
+          - "Name" = "my-bucket"
+        } -> null
+      - tags_all            = {
+          - "Name" = "my-bucket"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "57859c58654e78b7983e676b6b628e6fdc84b5ccf5ea95ed60b8b895e620a861" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+Plan: 0 to add, 0 to change, 2 to destroy.
+aws_s3_bucket.my_bucket: Destroying... [id=asmolka-lab10-aliases-us-east-1]
+aws_s3_bucket.my_bucket_us_west_2: Destroying... [id=asmolka-lab10-aliases-us-west-2]
+aws_s3_bucket.my_bucket: Destruction complete after 1s
+aws_s3_bucket.my_bucket_us_west_2: Destruction complete after 2s
+
+Destroy complete! Resources: 2 destroyed.
