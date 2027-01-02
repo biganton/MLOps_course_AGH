@@ -1,0 +1,11 @@
+$ aws cloudformation describe-stacks --stack-name sentiment-app-stack --region us-east-1
+
+aws: [ERROR]: An error occurred (ValidationError) when calling the DescribeStacks operation: Stack with id sentiment-app-stack does not exist
+$ aws ecr describe-repositories --region us-east-1 --query "repositories[].repositoryName"
+[]
+$ aws lambda list-functions --region us-east-1 --query "Functions[?starts_with(FunctionName, 'sentiment')].FunctionName"
+[]
+$ aws apigatewayv2 get-apis --region us-east-1 --query "Items[].Name"
+[]
+$ aws logs describe-log-groups --log-group-name-prefix /aws/lambda/sentiment --region us-east-1 --query "logGroups[].logGroupName"
+[]

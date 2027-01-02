@@ -1,0 +1,25 @@
+$ curl -X POST https://prrv2952jh.execute-api.us-east-1.amazonaws.com/predict -H "Content-Type: application/json" -d '{"text": "MLOps is amazing!"}'
+{"message":"Service Unavailable"}
+(time: 30.484143 s, HTTP 503)
+
+$ curl -X POST https://prrv2952jh.execute-api.us-east-1.amazonaws.com/predict -H "Content-Type: application/json" -d '{"text": "The deployment failed again and nobody knows why."}'
+{"message":"Service Unavailable"}
+(time: 30.394028 s, HTTP 503)
+
+$ curl -X POST https://prrv2952jh.execute-api.us-east-1.amazonaws.com/predict -H "Content-Type: application/json" -d '{"text": "The meeting is at 10 am."}'
+{"label":"neutral"}
+(time: 30.386519 s, HTTP 200)
+
+--- warm Lambda ---
+$ curl -X POST https://prrv2952jh.execute-api.us-east-1.amazonaws.com/predict -H "Content-Type: application/json" -d '{"text": "MLOps is amazing!"}'
+{"label":"positive"}
+(time: 3.100031 s, HTTP 200)
+
+$ curl -X POST https://prrv2952jh.execute-api.us-east-1.amazonaws.com/predict -H "Content-Type: application/json" -d '{"text": "The deployment failed again and nobody knows why."}'
+{"label":"negative"}
+(time: 3.140388 s, HTTP 200)
+
+$ curl -X POST https://prrv2952jh.execute-api.us-east-1.amazonaws.com/predict -H "Content-Type: application/json" -d '{"text": "The meeting is at 10 am."}'
+{"label":"neutral"}
+(time: 2.962099 s, HTTP 200)
+
